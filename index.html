@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>مسیر مارول تا دومزدی</title>
+<meta name="claude:search" content="Marvel watch-order planner in Persian. Visitors tick off MCU and X-Men titles, rate them with stars and leave notes, with a live countdown to Avengers: Doomsday. The owner has an admin tab to change each title's tier label and see all entries. Dark red Marvel look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--tx:#1b1b22;--mut:#7b7b86;--bd:#e7dfd0;--red:#e91c24;--hero:#16161d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f14;--card:#1a1a22;--tx:#f2f0ea;--mut:#9a9aa6;--bd:#2b2b36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f14;--card:#1a1a22;--tx:#f2f0ea;--mut:#9a9aa6;--bd:#2b2b36;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.6}
+.w{max-width:760px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#14141b,#5a1218);color:#fff;border-radius:22px;padding:24px 16px;text-align:center}
+.logo{display:inline-block;background:var(--red);font:500 26px Oswald,Impact,sans-serif;letter-spacing:4px;padding:2px 14px;border-radius:4px}
+.hero h1{margin:10px 0 2px;font:500 clamp(28px,8vw,48px) Oswald,Impact,sans-serif;letter-spacing:2px;direction:ltr}
+.hero p{margin:0;color:#cfcfd8;font-size:14px}
+.cd{display:flex;gap:8px;justify-content:center;margin-top:16px;direction:ltr}
+.cd div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 4px;min-width:64px}
+.cd b{display:block;font:900 26px Vazirmatn,sans-serif}.cd span{font-size:12px;color:#cfcfd8}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:12px 0}
+.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.tab{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:4px 14px;cursor:pointer}
+.chip.on,.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+h2{margin:22px 0 8px;font-size:19px;border-bottom:2px solid var(--tx);padding-bottom:4px}
+h2 small{font:500 12px Oswald,sans-serif;background:var(--red);color:#fff;padding:2px 8px;margin-right:8px;direction:ltr;display:inline-block}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;border-inline-start:6px solid var(--c)}
+.it.opt{opacity:.8}.it.done{opacity:.55}.it.next{outline:2px solid var(--red)}
+.row{display:flex;align-items:center;gap:10px}
+.num{min-width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.tt{flex:1;min-width:0}.tt b{font:500 17px Oswald,Vazirmatn,sans-serif;direction:ltr;display:block;text-align:right}
+.m{font-size:12px;color:var(--mut)}
+.pill{display:inline-block;border-radius:12px;padding:0 10px;font-size:12px;font-weight:700;color:#fff;background:var(--c);margin-left:4px}
+.pill.o{background:none;border:1px dashed var(--mut);color:var(--mut)}
+.chk{width:24px;height:24px;accent-color:var(--red);flex:none}
+.st{white-space:nowrap}.st button{background:none;border:0;font-size:22px;padding:0 1px;cursor:pointer;color:var(--bd)}.st button.on{color:#f0b020}
+textarea{width:100%;margin-top:6px;border:1px solid var(--bd);border-radius:10px;background:transparent;padding:6px 10px;resize:vertical;min-height:38px}
+.tell{border:1px dashed var(--bd);border-radius:12px;padding:5px 12px;margin:6px 0;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:8px;direction:rtl}
+.tell span:first-child{direction:ltr;font-family:Oswald,sans-serif}
+.adm{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd)}
+.adm .n{direction:ltr;text-align:right;font-family:Oswald,sans-serif}
+select,input[type=datetime-local]{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:3px 6px}
+details{border-bottom:1px solid var(--bd);padding:6px 0}summary{cursor:pointer;font-weight:700}
+.note{font-size:13px;color:var(--mut)}
+</style></head><body><div class="w">
+<div class="hero"><span class="logo">MARVEL</span><h1>ROAD TO DOOMSDAY</h1><p>مسیر مارول تا دومزدی</p>
+<div class="cd" id="cd"><div><b id="d">0</b><span>روز</span></div><div><b id="h">0</b><span>ساعت</span></div><div><b id="mi">0</b><span>دقیقه</span></div><div><b id="s">0</b><span>ثانیه</span></div></div>
+<p id="cdt" style="margin-top:8px"></p></div>
+<div class="box"><div class="row"><b id="pt">0 از 0</b><span class="m" id="pace"></span></div><div class="bar"><i id="pb" style="width:0"></i></div></div>
+<div id="warn" class="note"></div>
+<div class="tabs" id="tabs"><button class="tab on" data-t="list">لیست تماشا</button><button class="tab" data-t="adm" id="admTab">پنل ادمین</button></div>
+<div id="list"></div><div id="admin" hidden></div>
+</div>
+<script>
+const RAW=`#فاز اول|PHASE ONE
+1|Iron Man|2008|C
+-|The Incredible Hulk|2008|T
+2|Iron Man 2|2010|C
+3|Thor|2011|C
+4|Captain America: The First Avenger|2011|B
+5|The Avengers|2012|A
+#فاز دوم|PHASE TWO
+-|Iron Man 3|2013|T
+6|Thor: The Dark World|2013|D
+7|Captain America: The Winter Soldier|2014|C
+8|Guardians of the Galaxy|2014|C
+9|Avengers: Age of Ultron|2015|B
+10|Ant-Man|2015|C|1
+#فاز سوم|PHASE THREE
+11|Captain America: Civil War|2016|A
+12|Doctor Strange|2016|B
+13|Guardians of the Galaxy Vol. 2|2017|C|1
+14|Spider-Man: Homecoming|2017|C|1
+15|Thor: Ragnarok|2017|A
+-|Black Panther|2018|T
+16|Avengers: Infinity War|2018|S
+17|Ant-Man and the Wasp|2018|D
+18|Captain Marvel|2019|B
+19|Avengers: Endgame Encore|2019|S
+20|Spider-Man: Far From Home|2019|A
+#دنیای ایکس‌من|THE X-MEN UNIVERSE
+21|X-Men|2000|C
+22|X2: X-Men United|2003|C
+23|X-Men: The Last Stand|2006|D|1
+24|X-Men Origins: Wolverine|2009|C|1
+-|X-Men: First Class|2011|T
+-|The Wolverine|2013|T
+25|X-Men: Days of Future Past|2014|B
+26|Deadpool|2016|B
+-|X-Men: Apocalypse|2016|T
+-|Logan|2017|T
+27|Deadpool 2|2018|A
+-|Dark Phoenix|2019|T
+-|The New Mutants|2020|T
+#فاز چهارم|PHASE FOUR
+28|WandaVision|S1 · 2021|B
+29|The Falcon and the Winter Soldier|S1 · 2021|C
+30|Loki|S1 · 2021|A
+-|Black Widow|2021|T
+31|What If…?|S1 · 2021|B|1
+32|Shang-Chi and the Legend of the Ten Rings|2021|B
+-|Eternals|2021|T
+33|Hawkeye|S1 · 2021|B
+#اسپایدرمن|SPIDER-MAN
+34|Spider-Man (Tobey Maguire)|2002|C
+35|Spider-Man 2 (Tobey Maguire)|2004|C|1
+-|Spider-Man 3 (Tobey Maguire)|2007|T
+-|The Amazing Spider-Man (Andrew Garfield)|2012|T
+36|The Amazing Spider-Man 2 (Andrew Garfield)|2014|B
+#فاز چهارم · ادامه|PHASE FOUR CONTINUED
+37|Spider-Man: No Way Home|2021|S
+38|Moon Knight|S1 · 2022|A|1
+39|Doctor Strange in the Multiverse of Madness|2022|C
+-|Ms. Marvel|S1 · 2022|T
+-|Thor: Love and Thunder|2022|T
+-|I Am Groot|S1 · 2022|T
+-|She-Hulk: Attorney at Law|S1 · 2022|T
+~|Werewolf by Night|Special · 2022|P
+40|Black Panther: Wakanda Forever|2022|B
+-|The Guardians of the Galaxy Holiday Special|2022|T
+#فاز پنجم|PHASE FIVE
+41|Ant-Man and the Wasp: Quantumania|2023|D|1
+42|Guardians of the Galaxy Vol. 3|2023|B
+-|Secret Invasion|S1 · 2023|T
+-|I Am Groot|S2 · 2023|T
+43|Loki|S2 · 2023|S
+44|The Marvels|2023|C
+45|What If…?|S2 · 2023|C|1
+-|Echo|S1 · 2024|T
+~|X-Men ’97|S1 · 2024|P
+46|Deadpool & Wolverine|2024|S
+47|Agatha All Along|S1 · 2024|C
+-|What If…?|S3 · 2024|T
+-|Your Friendly Neighborhood Spider-Man|S1 · 2025|T
+48|Captain America: Brave New World|2025|C
+49|Daredevil: Born Again|S1 · 2025|A|1
+50|Thunderbolts*|2025|B
+~|Ironheart|S1 · 2025|P
+#فاز ششم|PHASE SIX
+51|The Fantastic Four: First Steps|2025|B
+-|Eyes of Wakanda|S1 · 2025|T
+-|Marvel Zombies|S1 · 2025|T
+~|Wonder Man|S1 · 2026|P
+~|Daredevil: Born Again|S2 · 2026|P
+52|The Punisher: One Last Kill|Special · 2026|B|1
+~|X-Men ’97|S2 · 2026|P
+53|Spider-Man: Brand New Day|2026|S
+54|VisionQuest|S1 · 2026|S`;
+const L={S:['شاهکار','#c9a24a'],A:['عالی','#2f7de1'],B:['خوب','#3da35d'],C:['بد نیست','#e6b422'],D:['برای داستان','#e8832a'],P:['بعد از دومزدی','#8a78c8'],T:['تعریفش با من','#a9adb7']};
+const items=[];RAW.split('\n').forEach(l=>{if(l[0]=='#'){const[a,b]=l.slice(1).split('|');items.push({h:a,e:b,i:items.length});return}const[n,t,m,c,o]=l.split('|');items.push({i:items.length,n,t,m,c,o:o?1:0})});
+let cfg={labels:{},opt:{},date:''},mine={},db=null,uid=null,admin=false,loaded=false,tab='list',flt='all',ents=[],imps=[];
+const $=id=>document.getElementById(id),fa=n=>(+n).toLocaleString('fa-IR',{useGrouping:false});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lab=it=>(cfg.labels||{})[it.i]||it.c,opt=it=>(cfg.opt&&it.i in cfg.opt)?+cfg.opt[it.i]:it.o;
+const isMain=it=>it.t&&!['T','P'].includes(lab(it))&&!opt(it);
+const target=()=>new Date(cfg.date||'2026-12-18T00:00:00');
+function tick(){const ms=target()-new Date();if(ms<=0){$('cd').hidden=true;$('cdt').textContent='دومزدی اومده! برو سینما 🎬';return}
+const s=Math.floor(ms/1e3);$('d').textContent=fa(Math.floor(s/86400));$('h').textContent=fa(Math.floor(s%86400/3600));$('mi').textContent=fa(Math.floor(s%3600/60));$('s').textContent=fa(s%60);$('cd').hidden=false;
+$('cdt').textContent=target().toLocaleDateString('fa-IR',{day:'numeric',month:'long',year:'numeric'})+' · '+target().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function stats(){const m=items.filter(isMain),d=m.filter(x=>(mine[x.i]||{}).s).length;$('pt').textContent=fa(d)+' از '+fa(m.length)+' عنوان اصلی دیده شد';$('pb').style.width=(m.length?d/m.length*100:0)+'%';
+const days=Math.max(1,Math.ceil((target()-new Date())/864e5)),left=m.length-d;$('pace').textContent=left>0&&target()>new Date()?'روزی '+fa(Math.ceil(left/days))+' عنوان تا دومزدی':''}
+function render(){stats();const nx=items.find(x=>isMain(x)&&!(mine[x.i]||{}).s);let h=`<div class="chips">`+[['all','همه'],['main','فقط اصلی‌ها'],['todo','ندیده‌ها']].map(([k,v])=>`<button class="chip ${flt==k?'on':''}" data-f="${k}">${v}</button>`).join('')+`</div>`;
+let pend='';items.forEach(it=>{if(it.h){pend=`<h2>${esc(it.h)}<small>${esc(it.e)}</small></h2>`;return}
+const c=lab(it),[ln,col]=L[c],my=mine[it.i]||{};let out='';
+if(c=='T'){out=`<div class="tell"><span>${esc(it.t)} · ${esc(it.m)}</span><span class="pill" style="--c:${col}">${ln}</span></div>`}
+else{if(flt=='main'&&!isMain(it))return;if(flt=='todo'&&my.s)return;
+out=`<div class="it ${opt(it)?'opt':''} ${my.s?'done':''} ${nx&&nx.i==it.i?'next':''}" style="--c:${col}"><div class="row"><div class="num">${it.n=='~'?'⏳':fa(it.n)}</div><div class="tt"><b>${esc(it.t)}</b><span class="m">${esc(it.m)}</span> <span class="pill" style="--c:${col}">${ln}</span>${opt(it)?'<span class="pill o">اختیاری</span>':''}${nx&&nx.i==it.i?'<span class="pill" style="--c:#e91c24">بعدی</span>':''}</div>
+<div class="st">${[1,2,3,4,5].map(k=>`<button data-a="r" data-i="${it.i}" data-v="${k}" class="${(my.r||0)>=k?'on':''}">★</button>`).join('')}</div>
+<input type="checkbox" class="chk" data-a="s" data-i="${it.i}" ${my.s?'checked':''} aria-label="دیدم"></div>
+<textarea data-a="n" data-i="${it.i}" placeholder="حس و نظرت، سوالات و حدس‌هات…">${esc(my.n||'')}</textarea></div>`}
+if(out){h+=pend+out;pend=''}});
+const was=document.activeElement&&document.activeElement.tagName=='TEXTAREA';if(was&&arguments[0]=='soft')return;$('list').innerHTML=h}
+let tm;function save(){clearTimeout(tm);tm=setTimeout(async()=>{if(!NAME)return;try{await api('/api/save',{method:'POST',body:JSON.stringify({name:NAME,data:mine})});$('warn').textContent=''}catch(e){$('warn').textContent='ذخیره نشد؛ اینترنت یا لینک رو چک کن.'}},500)}
+$('list').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.dataset.a=='n')return;const i=t.dataset.i,m=mine[i]=mine[i]||{};
+if(t.dataset.a=='s')m.s=t.checked?1:0;else m.r=m.r==+t.dataset.v?0:+t.dataset.v;save();render()});
+$('list').addEventListener('change',e=>{const t=e.target;if(t.dataset.a=='n'){(mine[t.dataset.i]=mine[t.dataset.i]||{}).n=t.value;save()}});
+$('list').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;render()}});
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;tab=t.dataset.t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b==t));$('list').hidden=tab!='list';$('admin').hidden=tab!='adm';if(tab=='adm')renderAdmin()});
+async function wcfg(){try{await api('/api/admin/cfg',{method:'POST',body:JSON.stringify(cfg)})}catch(e){$('warn').textContent='تغییر ادمین ذخیره نشد.'}render();renderAdmin(1)}
+let unl=false;
+$('admin').addEventListener('click',async e=>{if(e.target.id!='pwb')return;ADM=$('pw').value;try{const r=await api('/api/admin/entries');ents=r.entries;unl=true;renderAdmin()}catch(x){ADM='';$('pwe').textContent='رمز اشتباهه.'}});
+$('admin').addEventListener('keydown',e=>{if(e.target.id=='pw'&&e.key=='Enter')$('pwb').click()});
+function renderAdmin(keep){if(tab!='adm'||(keep&&document.activeElement&&document.activeElement.closest('#admin')))return;
+if(!unl){$('admin').innerHTML='<div class="box"><b>رمز پنل ادمین</b><br><input type="password" id="pw" autocomplete="off" style="margin:8px 0;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card)"> <button class="chip on" id="pwb">ورود</button><div class="note" id="pwe"></div></div>';return}
+let h=`<div class="box"><b>تاریخ شمارش معکوس</b><br><input type="datetime-local" id="dt" value="${esc((cfg.date||'2026-12-18T00:00').slice(0,16))}"></div><div class="box"><b>برچسب هر عنوان</b><div class="note">برچسب «تعریفش با من» عنوان رو از لیست تیک‌خوردنی بیرون می‌ذاره.</div>`;
+items.forEach(it=>{if(it.h){h+=`<h2>${esc(it.h)}</h2>`;return}h+=`<div class="adm"><span class="n">${esc(it.t)} <span class="m">${esc(it.m)}</span></span><select data-l="${it.i}">${Object.keys(L).map(k=>`<option value="${k}" ${lab(it)==k?'selected':''}>${L[k][0]}</option>`).join('')}</select><label><input type="checkbox" data-o="${it.i}" ${opt(it)?'checked':''}> اختیاری</label></div>`});
+h+=`</div><div class="box"><b>ثبت‌های بازدیدکننده‌ها</b>`;
+if(!ents.length)h+=`<div class="note">هنوز چیزی ثبت نشده.</div>`;
+ents.concat(imps).forEach((en,k)=>{const d=en.d,ks=Object.keys(d).filter(i=>items[i]&&items[i].t&&(d[i].s||d[i].r||d[i].n));const rs=ks.map(i=>d[i].r).filter(Boolean);
+h+=`<details><summary>${esc(en.name||'کاربر '+fa(k+1))} · ${fa(ks.filter(i=>d[i].s).length)} دیده · میانگین ${rs.length?fa((rs.reduce((a,b)=>a+b,0)/rs.length).toFixed(1)):'-'}</summary>`+ks.map(i=>`<div class="adm" style="grid-template-columns:1fr auto"><span><b>${esc(items[i].t)}</b><br><span class="m">${esc(d[i].n||'')}</span></span><span>${d[i].s?'✅':''} ${'★'.repeat(d[i].r||0)}</span></div>`).join('')+`</details>`});
+$('admin').innerHTML=h+'</div>'}
+$('admin').addEventListener('change',e=>{const t=e.target;cfg.labels=cfg.labels||{};cfg.opt=cfg.opt||{};
+if(t.dataset.l){cfg.labels[t.dataset.l]=t.value}else if(t.dataset.o){cfg.opt[t.dataset.o]=t.checked?1:0}else if(t.id=='dt'){cfg.date=t.value?t.value+':00':''}else return;
+if(db)wcfg();else{render();$('warn').textContent='ادمین فقط وقتی ذخیره می‌شود که صفحه با دیتابیس باز شود.'}});
+const KEY=new URLSearchParams(location.search).get('k')||(()=>{try{return localStorage.getItem('mwk')||''}catch(e){return ''}})();
+try{if(KEY)localStorage.setItem('mwk',KEY)}catch(e){}
+let NAME='',ADM='';try{NAME=localStorage.getItem('mwname')||''}catch(e){}
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{'Content-Type':'application/json','X-Key':KEY,'X-Admin':ADM}});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadState(full){try{const s=await api('/api/state?name='+encodeURIComponent(NAME));cfg=Object.assign({labels:{},opt:{},date:''},s.cfg||{});if(full)mine=s.mine||{};$('warn').textContent=''}catch(e){$('warn').textContent='به سرور وصل نشد، یا لینک ناقصه.'}render('soft');tick()}
+$('warn').insertAdjacentHTML('beforebegin','<div class="box" id="nm" hidden><b>اسمت چیه؟</b><br><input id="nmi" style="margin:8px 0;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card)"> <button class="chip on" id="nmb">شروع</button></div>');
+$('nmb').onclick=async()=>{const v=$('nmi').value.trim();if(!v)return;NAME=v;try{localStorage.setItem('mwname',v)}catch(e){}$('nm').hidden=true;await loadState(true);render()};
+setInterval(async()=>{if(unl&&tab=='adm'){try{ents=(await api('/api/admin/entries')).entries;renderAdmin(1)}catch(e){}}else if(NAME&&!(document.activeElement&&document.activeElement.tagName=='TEXTAREA'))loadState(false)},30000);
+(async()=>{db=true;render();tick();setInterval(tick,1000);setInterval(stats,60000);
+if(!NAME)$('nm').hidden=false;else await loadState(true);render()})();
+</script></body></html>

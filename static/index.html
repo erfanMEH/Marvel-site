@@ -182,15 +182,21 @@ async function wcfg(){try{await api('/api/admin/cfg',{method:'POST',body:JSON.st
 let unl=false;
 $('admin').addEventListener('click',async e=>{if(e.target.id!='pwb')return;ADM=$('pw').value;try{const r=await api('/api/admin/entries');ents=r.entries;unl=true;renderAdmin()}catch(x){ADM='';$('pwe').textContent='رمز اشتباهه.'}});
 $('admin').addEventListener('keydown',e=>{if(e.target.id=='pw'&&e.key=='Enter')$('pwb').click()});
+let atab='chg';
 function renderAdmin(keep){if(tab!='adm'||(keep&&document.activeElement&&document.activeElement.closest('#admin')))return;
 if(!unl){$('admin').innerHTML='<div class="box"><b>رمز پنل ادمین</b><br><input type="password" id="pw" autocomplete="off" style="margin:8px 0;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card)"> <button class="chip on" id="pwb">ورود</button><div class="note" id="pwe"></div></div>';return}
-let h=`<div class="box"><b>تاریخ شمارش معکوس</b><br><input type="datetime-local" id="dt" value="${esc((cfg.date||'2026-12-18T00:00').slice(0,16))}"></div><div class="box"><b>برچسب هر عنوان</b><div class="note">برچسب «تعریفش با من» عنوان رو از لیست تیک‌خوردنی بیرون می‌ذاره.</div>`;
+let h=`<div class="chips"><button class="chip ${atab=='chg'?'on':''}" data-at="chg">تغییرات</button><button class="chip ${atab=='ent'?'on':''}" data-at="ent">ثبت‌ها</button></div>`;
+if(atab=='chg'){h+=`<div class="box"><b>تاریخ شمارش معکوس</b><br><input type="datetime-local" id="dt" value="${esc((cfg.date||'2026-12-18T00:00').slice(0,16))}"></div><div class="box"><b>برچسب هر عنوان</b><div class="note">برچسب «تعریفش با من» عنوان رو از لیست تیک‌خوردنی بیرون می‌ذاره.</div>`;
 items.forEach(it=>{if(it.h){h+=`<h2>${esc(it.h)}</h2>`;return}h+=`<div class="adm"><span class="n">${esc(it.t)} <span class="m">${esc(it.m)}</span></span><select data-l="${it.i}">${Object.keys(L).map(k=>`<option value="${k}" ${lab(it)==k?'selected':''}>${L[k][0]}</option>`).join('')}</select><label><input type="checkbox" data-o="${it.i}" ${opt(it)?'checked':''}> اختیاری</label></div>`});
-h+=`</div><div class="box"><b>ثبت‌های بازدیدکننده‌ها</b>`;
-if(!ents.length)h+=`<div class="note">هنوز چیزی ثبت نشده.</div>`;
-ents.concat(imps).forEach((en,k)=>{const d=en.d,ks=Object.keys(d).filter(i=>items[i]&&items[i].t&&(d[i].s||d[i].r||d[i].n));const rs=ks.map(i=>d[i].r).filter(Boolean);
-h+=`<details><summary>${esc(en.name||'کاربر '+fa(k+1))} · ${fa(ks.filter(i=>d[i].s).length)} دیده · میانگین ${rs.length?fa((rs.reduce((a,b)=>a+b,0)/rs.length).toFixed(1)):'-'}</summary>`+ks.map(i=>`<div class="adm" style="grid-template-columns:1fr auto"><span><b>${esc(items[i].t)}</b><br><span class="m">${esc(d[i].n||'')}</span></span><span>${d[i].s?'✅':''} ${'★'.repeat(d[i].r||0)}</span></div>`).join('')+`</details>`});
-$('admin').innerHTML=h+'</div>'}
+h+='</div>'}
+else{if(!ents.length)h+='<div class="box note">هنوز چیزی ثبت نشده.</div>';
+ents.concat(imps).forEach((en,k)=>{const d=en.d||{},tr=items.filter(x=>x.t&&lab(x)!='T'),g=x=>d[x.i]||{};
+const seen=tr.filter(x=>g(x).s||g(x).r),un=tr.filter(x=>!seen.includes(x)),rs=seen.map(x=>g(x).r).filter(Boolean);
+h+=`<details class="box" ${k==0?'open':''}><summary>${esc(en.name||'کاربر '+fa(k+1))} · ${fa(seen.length)} دیده · ${fa(un.length)} ندیده · میانگین ستاره ${rs.length?fa((rs.reduce((a,b)=>a+b,0)/rs.length).toFixed(1)):'-'}</summary><h2>دیده‌ها</h2>`
++(seen.length?seen.map(x=>`<div class="adm" style="grid-template-columns:1fr auto"><span><b style="font-family:Oswald,sans-serif;direction:ltr;display:block;text-align:right">${esc(x.t)}</b><span class="m">${esc(g(x).n||'—')}</span></span><span style="color:#f0b020">${'★'.repeat(g(x).r||0)||'<span class="m">بدون ستاره</span>'}</span></div>`).join(''):'<div class="note">هنوز چیزی ندیده.</div>')
++`<h2>ندیده‌ها</h2>`+un.map(x=>`<div class="adm" style="grid-template-columns:1fr"><span>${esc(x.t)} <span class="m">${esc(x.m)}</span>${g(x).n?'<br><span class="m">'+esc(g(x).n)+'</span>':''}</span></div>`).join('')+`</details>`})}
+$('admin').innerHTML=h}
+$('admin').addEventListener('click',e=>{const t=e.target.closest('[data-at]');if(t){atab=t.dataset.at;renderAdmin()}});
 $('admin').addEventListener('change',e=>{const t=e.target;cfg.labels=cfg.labels||{};cfg.opt=cfg.opt||{};
 if(t.dataset.l){cfg.labels[t.dataset.l]=t.value}else if(t.dataset.o){cfg.opt[t.dataset.o]=t.checked?1:0}else if(t.id=='dt'){cfg.date=t.value?t.value+':00':''}else return;
 if(db)wcfg();else{render();$('warn').textContent='ادمین فقط وقتی ذخیره می‌شود که صفحه با دیتابیس باز شود.'}});
